@@ -1,5 +1,5 @@
 import pygame
-from enums import MenuAction
+from utils.enums import MenuAction
 
 class SettingsManager:
     def __init__(self, screen_width, screen_height):

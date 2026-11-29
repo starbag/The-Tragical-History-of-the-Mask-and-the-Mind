@@ -1,8 +1,8 @@
 import pygame
 
-from enums import MenuAction
-from utils import draw_shadowed_text, load_font
-from svg_loader import load_svg
+from utils.enums import MenuAction
+from ui.drawing import draw_shadowed_text, load_font
+from utils.svg_loader import load_svg
 
 class CreditsMenu:
     def __init__(self, screen_width, screen_height, settings_manager):
