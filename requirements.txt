@@ -1,0 +1,2 @@
+pygame==2.6.1
+CairoSVG==2.9.1

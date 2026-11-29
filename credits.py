@@ -1,6 +1,8 @@
 import pygame
+
 from enums import MenuAction
 from utils import draw_shadowed_text, load_font
+from svg_loader import load_svg
 
 class CreditsMenu:
     def __init__(self, screen_width, screen_height, settings_manager):
@@ -18,7 +20,7 @@ class CreditsMenu:
             "— A Play in One Person —",
             "",
             "Written, Directed, and Programmed by",
-            "starbag",
+            "starbaag",
             "",
             "All roles, voices, and stage management",
             "executed by the same exhausted mind.",
@@ -44,12 +46,18 @@ class CreditsMenu:
         self.reset_scroll()
 
         try:
-            self.key_enter_icon = pygame.image.load('assets/icons/key_enter.svg').convert_alpha()
-            self.btn_cross_icon = pygame.image.load('assets/icons/btn_cross.svg').convert_alpha()
+            self.key_enter_icon = load_svg(
+                "assets/icons/key_enter.svg",
+                (36, 36)
+            )
 
-            self.key_enter_icon = pygame.transform.scale(self.key_enter_icon, (36, 36))
-            self.btn_cross_icon = pygame.transform.scale(self.btn_cross_icon, (36, 36))
-        except (pygame.error, FileNotFoundError):
+            self.btn_cross_icon = load_svg(
+                "assets/icons/btn_cross.svg",
+                (36, 36)
+            )
+
+        except (pygame.error, FileNotFoundError, OSError) as e:
+            print(f"Failed to load icons: {e}")
             self.key_enter_icon = None
             self.btn_cross_icon = None
 
