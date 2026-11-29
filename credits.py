@@ -14,6 +14,9 @@ class CreditsMenu:
         self.title_font = load_font('assets/fonts/Shakespeare First Folio Font.otf', 24)
         self.font = load_font('assets/fonts/Shakespeare First Folio Font.otf', 18)
 
+        self.scroll_speed = 1.2
+        self.manual_scroll_speed = 80
+
         self.credits_lines = [
             "THE TRAGICAL HISTORY",
             "OF THE MASK AND THE MIND",
@@ -63,13 +66,23 @@ class CreditsMenu:
 
     def reset_scroll(self):
         """Reset scroll position to the beginning."""
+
         self.scroll_y = 0.0
-        self.scroll_speed = 1.2
         self.finished = False
 
     def handle_event(self, event):
         """Handle input to allow returning back to settings (works anytime or when finished)."""
-        if event.type == pygame.KEYDOWN:
+
+        if event.type == pygame.MOUSEWHEEL:
+            self.scroll_y -= event.y * self.manual_scroll_speed
+
+            # Keep scrolling within valid boundaries
+            self.scroll_y = max(
+                0,
+                min(self.scroll_y, self.max_scroll_y)
+            )
+
+        elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE or event.key == pygame.K_RETURN:
                 return MenuAction.BACK
         elif event.type == pygame.JOYBUTTONDOWN:
@@ -79,8 +92,10 @@ class CreditsMenu:
 
     def update(self):
         """Update scroll position and stop when credits finish."""
+
         if not self.finished:
             self.scroll_y += self.scroll_speed
+
             if self.scroll_y >= self.max_scroll_y:
                 self.scroll_y = self.max_scroll_y
                 self.finished = True
